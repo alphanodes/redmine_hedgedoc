@@ -4,6 +4,7 @@ module RedmineHedgedoc
   VERSION = '1.1.0'
 
   include RedminePluginKit::PluginBase
+  extend Additionals::ExtendedSettings
 
   class << self
     private

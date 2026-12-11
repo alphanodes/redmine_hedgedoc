@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 loader = RedminePluginKit::Loader.new plugin_id: 'redmine_hedgedoc'
+loader.extends %w[settings_tiles]
 
 Redmine::Plugin.register :redmine_hedgedoc do
   name 'HedgeDoc integration'
@@ -21,9 +22,6 @@ Redmine::Plugin.register :redmine_hedgedoc do
     permission :show_hedgedoc_pads, hedgedocs: %i[show]
     permission :import_hedgedoc_pads, hedgedocs: %i[import]
   end
-
-  settings default: loader.default_settings,
-           partial: 'settings/hedgedoc'
 
   menu :top_menu,
        :hedgedoc,

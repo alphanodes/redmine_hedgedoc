@@ -4,6 +4,7 @@ Changelog
 v1.2.0
 ------
 
+- The settings are in Administration » Extended settings: the HedgeDoc URL under integrations, the menu entry under menus; the values set before are taken over with the update
 - Czech, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Ukrainian and Chinese translations added, English and German texts revised
 - Redmine 7.0 required
 - Ruby 3.3 required
