@@ -23,8 +23,9 @@ Redmine::Plugin.register :redmine_hedgedoc do
     permission :import_hedgedoc_pads, hedgedocs: %i[import]
   end
 
+  # Named like the menu item of HedgedocsController, by which core marks the entry
   menu :top_menu,
-       :hedgedoc,
+       :hedgedocs,
        { controller: 'hedgedocs', action: 'show', project_id: nil },
        caption: :label_hedgedoc_pads,
        if: (proc do
