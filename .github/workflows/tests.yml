@@ -188,8 +188,7 @@ jobs:
           POSTGRES16_PORT: ${{ job.services.postgres16.ports[5432] }}
         working-directory: redmine
         run: |
-          bundle exec rake db:create:all
-          bundle exec rake db:migrate
+          bundle exec rake db:create:all db:migrate redmine:plugins:migrate
 
       - name: Import PostgreSQL dump with hedgedoc
         working-directory: redmine
@@ -227,3 +226,12 @@ jobs:
           POSTGRES16_PORT: ${{ job.services.postgres16.ports[5432] }}
         working-directory: redmine
         run: bundle exec rake redmine:plugins:test NAME=redmine_hedgedoc RUBYOPT="-W0"
+
+      - name: Run uninstall test
+        env:
+          RAILS_ENV: test
+          MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+          MARIADB_PORT: ${{ job.services.mariadb.ports[3306] }}
+          POSTGRES16_PORT: ${{ job.services.postgres16.ports[5432] }}
+        working-directory: redmine
+        run: bundle exec rake redmine:plugins:migrate NAME=redmine_hedgedoc VERSION=0
